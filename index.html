@@ -1,0 +1,876 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>Chowdeck Vendors</title>
+ <style>
+@font-face {
+  font-family:Jakarta;
+  src:url('chowdeck-assets/jakarta-400.ttf');
+  font-weight:400;
+  font-display:swap;
+}
+@font-face {
+  font-family:Jakarta;
+  src:url('chowdeck-assets/jakarta-500.ttf');
+  font-weight:500;
+  font-display:swap;
+}
+@font-face {
+  font-family:Jakarta;
+  src:url('chowdeck-assets/jakarta-600.ttf');
+  font-weight:600;
+  font-display:swap;
+}
+@font-face {
+  font-family:Jakarta;
+  src:url('chowdeck-assets/jakarta-700.ttf');
+  font-weight:700;
+  font-display:swap;
+}
+* {
+  box-sizing:border-box;
+}
+:root {
+  --green:#038b5c;
+  --yellow:#ffcf1f;
+  --black:#111;
+  --width:1200px;
+}
+html {
+  scroll-behavior:smooth;
+}
+body {
+  margin:0;
+  font-family:Jakarta,Arial,Helvetica,sans-serif;
+  color:#111;
+  background:#fff;
+}
+a {
+  color:inherit;
+  text-decoration:none;
+}
+button,input {
+  font:inherit;
+}
+button,summary {
+  cursor:pointer;
+}
+h1,h2,p {
+  margin:0;
+}
+.site-header {
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  z-index:10;
+  padding:24px 0;
+  transition:background .2s;
+}
+.site-header.scrolled {
+  background:var(--green);
+  box-shadow:0 3px 12px #0002;
+}
+.nav {
+  width:min(var(--width),calc(100% - 64px));
+  margin:auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
+.nav-left,.nav-links {
+  display:flex;
+  align-items:center;
+  gap:16px;
+}
+.logo {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:var(--green);
+  border-radius:40px;
+  padding:12px 22px;
+  height:50px;
+}
+.logo img {
+  width:150px;
+  height:auto;
+}
+.country,.more {
+  position:relative;
+}
+.country>button,.country-list button {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  border:0;
+  background:white;
+  border-radius:32px;
+  font-weight:600;
+  padding:0 16px;
+  height:50px;
+}
+.country img {
+  width:20px;
+  height:16px;
+  object-fit:cover;
+}
+.country-list,.more-list {
+  position:absolute;
+  top:calc(100% + 8px);
+  background:white;
+  border-radius:14px;
+  padding:8px;
+  box-shadow:0 8px 25px #0003;
+  min-width:165px;
+}
+.country-list[hidden] {
+  display:none;
+}
+.country-list button {
+  height:38px;
+  width:100%;
+  white-space:nowrap;
+}
+.country-list button:hover,.more-list a:hover {
+  background:#e6f5ee;
+}
+.nav-links {
+  gap:24px;
+  color:white;
+  font-weight:600;
+}
+.nav-links>a:hover {
+  text-decoration:underline;
+}
+.more summary {
+  list-style:none;
+}
+.more-list {
+  right:0;
+  color:#111;
+}
+.more-list a {
+  display:block;
+  padding:9px 12px;
+  border-radius:8px;
+}
+#menu-button {
+  display:none;
+}
+.hero {
+  position:relative;
+  overflow:hidden;
+  background:var(--green) url('chowdeck-assets/hero-bg.svg') center top/cover no-repeat;
+  height:1367px;
+  padding-top:267px;
+  text-align:center;
+  color:white;
+}
+.hero-content {
+  position:relative;
+  z-index:1;
+  margin:auto;
+  padding:0 20px;
+}
+.hero h1 {
+  font-size:112px;
+  line-height:1;
+  letter-spacing:-2px;
+  font-weight:700;
+}
+.hero p {
+  font-size:18px;
+  line-height:1.55;
+  max-width:596px;
+  margin:32px auto 40px;
+}
+.hero-actions,.store-buttons {
+  display:flex;
+  justify-content:center;
+  gap:16px;
+}
+.button {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:8px;
+  font-size:18px;
+  font-weight:500;
+  min-height:72px;
+  padding:0 24px;
+}
+.primary {
+  background:white;
+  color:#111;
+}
+.secondary {
+  border:3px solid white;
+  color:white;
+}
+.button:hover,.store-buttons a:hover {
+  opacity:.86;
+}
+.mobile-strip {
+  display:none;
+}
+.gallery {
+  position:relative;
+  margin-top:-160px;
+  overflow:hidden;
+  padding:10px 0 40px;
+  background:linear-gradient(transparent 160px,#fff 160px);
+}
+.gallery-track {
+  display:flex;
+  gap:48px;
+  width:max-content;
+}
+.gallery-track img {
+  width:416px;
+  height:819px;
+  object-fit:cover;
+  border-radius:24px;
+  display:block;
+}
+
+
+.section {
+  width:min(var(--width),calc(100% - 64px));
+  margin:0 auto;
+  padding:56px 0;
+}
+.section h2 {
+  font-size:clamp(32px,4.5vw,64px);
+  letter-spacing:-.055em;
+  line-height:1.1;
+  color:#111;
+}
+.download,.steps-section,.stories {
+  text-align:center;
+}
+.store-buttons {
+  margin-top:24px;
+  flex-wrap:wrap;
+}
+.store-buttons a {
+  background:#111;
+  color:white;
+  border-radius:10px;
+  padding:16px 20px;
+  font-weight:700;
+}
+.step-grid {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:16px;
+  margin-top:32px;
+}
+.step {
+  border:3px solid #111;
+  border-radius:16px;
+  overflow:hidden;
+  text-align:left;
+  background:#f3f4f6;
+}
+.step img {
+  display:block;
+  width:100%;
+  aspect-ratio:1;
+  object-fit:cover;
+}
+.step h3 {
+  font-size:22px;
+  margin:16px;
+}
+.step span {
+  display:block;
+  margin:16px 16px 0;
+  font-weight:700;
+  color:var(--green);
+}
+.stories p {
+  margin-top:20px;
+}
+.faq-box {
+  border:4px solid #111;
+  background:#f1f5f9;
+  border-radius:16px;
+  padding:32px;
+}
+.faq-box h2 {
+  color:var(--green);
+}
+.faq-box details {
+  border-top:1px solid #cbd5e1;
+  padding:18px 0;
+  font-size:18px;
+}
+.faq-box details:first-of-type {
+  margin-top:24px;
+}
+.faq-box details p {
+  padding-top:12px;
+}
+.grow {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:24px;
+}
+.grow-panel,.grow-photo {
+  border-radius:16px;
+  min-height:420px;
+  height:100%;
+  overflow:hidden;
+}
+.grow-panel {
+  position:relative;
+  background:var(--green);
+  padding:40px;
+  color:white;
+}
+.grow-panel h2 {
+  color:white;
+}
+.grow-panel .store-buttons {
+  align-items:flex-start;
+  flex-direction:column;
+  position:relative;
+  z-index:1;
+}
+.grow-panel .store-buttons a {
+  background:white;
+  color:#111;
+}
+.grow-panel img {
+  position:absolute;
+  right:-24px;
+  bottom:-24px;
+  width:55%;
+  pointer-events:none;
+}
+.grow-photo {
+  width:100%;
+  object-fit:cover;
+}
+.footer {
+  background:#111;
+  color:white;
+  padding:40px 0 28px;
+}
+.footer-inner {
+  width:min(var(--width),calc(100% - 64px));
+  margin:auto;
+}
+.footer-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:24px;
+  padding-bottom:32px;
+}
+.footer-top img {
+  width:150px;
+}
+.newsletter label {
+  font-size:24px;
+  font-weight:700;
+}
+.newsletter p {
+  margin:6px 0 14px;
+}
+.newsletter input,.newsletter button {
+  padding:12px 16px;
+  border:0;
+  border-radius:8px;
+}
+.newsletter button {
+  background:var(--yellow);
+  font-weight:700;
+  margin-left:4px;
+}
+.newsletter small {
+  display:block;
+  margin-top:8px;
+}
+.footer-columns {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  border-top:1px solid #ffffff40;
+  gap:24px;
+  padding:32px 0;
+}
+.footer-columns h3 {
+  font-size:16px;
+  color:#aaa;
+  text-transform:uppercase;
+  margin:0 0 18px;
+}
+.footer-columns a {
+  display:block;
+  margin:0 0 12px;
+}
+.footer a:hover {
+  text-decoration:underline;
+}
+.copyright {
+  color:#aaa;
+  font-size:13px;
+  text-align:center;
+  border-top:1px solid #ffffff40;
+  padding-top:24px;
+}
+@media(max-width:1023px) {
+  .hero {
+    height:auto;
+    min-height:900px;
+    padding-top:160px;
+    padding-bottom:300px;
+  }
+  .hero h1 {
+    font-size:96px;
+  }
+  .gallery {
+    margin-top:-120px;
+    background:linear-gradient(transparent 120px,#fff 120px);
+  }
+  .gallery-track {
+    gap:32px;
+  }
+  .gallery-track img {
+    width:340px;
+    height:670px;
+  }
+  .nav-links {
+    gap:14px;
+  }
+}
+@media(max-width:767px) {
+  .site-header {
+    padding:16px 0;
+  }
+  .nav,.section,.footer-inner {
+    width:calc(100% - 32px);
+  }
+  .logo {
+    padding:10px 14px;
+    height:42px;
+  }
+  .logo img {
+    width:110px;
+  }
+  .country>button {
+    height:42px;
+    padding:0 10px;
+  }
+  #menu-button {
+    display:block;
+    border:0;
+    background:var(--green);
+    color:white;
+    border-radius:24px;
+    padding:9px 14px;
+    font-size:20px;
+  }
+  .nav-links {
+    display:none;
+    position:absolute;
+    top:74px;
+    left:16px;
+    right:16px;
+    background:var(--green);
+    padding:20px;
+    border-radius:14px;
+    align-items:stretch;
+    flex-direction:column;
+  }
+  .nav-links.open {
+    display:flex;
+  }
+  .more-list {
+    position:static;
+    margin-top:8px;
+  }
+  .hero {
+    min-height:0;
+    height:auto;
+    padding:130px 0 0;
+    background-image:none;
+  }
+  .hero h1 {
+    font-size:48px;
+  }
+  .hero p {
+    font-size:16px;
+    margin:16px auto 24px;
+  }
+  .hero-actions {
+    flex-direction:column;
+    gap:12px;
+  }
+  .button {
+    min-height:56px;
+    font-size:16px;
+  }
+  .mobile-strip {
+    display:block;
+    aspect-ratio:390/330;
+    background:url('chowdeck-assets/hero-bg.svg') 47% 80%/200% auto no-repeat;
+    margin-top:8px;
+  }
+  .gallery {
+    margin-top:0;
+    background:white;
+  }
+  .gallery-track {
+    gap:16px;
+  }
+  .gallery-track img {
+    width:292px;
+    height:575px;
+    border-radius:11px;
+  }
+  .section {
+    padding:36px 0;
+  }
+  .step-grid,.footer-columns {
+    grid-template-columns:repeat(2,1fr);
+  }
+  .grow {
+    grid-template-columns:1fr;
+  }
+  .grow-panel,.grow-photo {
+    min-height:360px;
+  }
+  .footer-top {
+    flex-direction:column;
+  }
+  .faq-box {
+    padding:20px;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  html {
+    scroll-behavior:auto;
+  }
+  .gallery-track {
+    animation:none;
+  }
+}
+
+/* Page finish */
+body {
+  background: #faf9f5;
+  color: #182b22;
+}
+.hero {
+  height: 760px;
+  padding-top: 165px;
+  background-position: center bottom;
+}
+.hero h1 {
+  letter-spacing: -0.065em;
+  line-height: 0.98;
+}
+.hero p {
+  max-width: 550px;
+  line-height: 1.6;
+  margin: 26px auto 30px;
+}
+.button {
+  min-height: 58px;
+  border-radius: 12px;
+  transition: background-color .2s, transform .2s;
+}
+.button:hover { transform: translateY(-2px); }
+.gallery {
+  margin-top: -95px;
+  padding-bottom: 28px;
+  background: linear-gradient(transparent 95px, #faf9f5 95px);
+}
+.gallery-track { gap: 22px; }
+.gallery-track img {
+  width: 290px;
+  height: 571px;
+  border-radius: 20px;
+  box-shadow: 0 12px 24px #183b2420;
+}
+.section { padding: 64px 0; }
+.section h2 { letter-spacing: -.055em; }
+.steps-section { text-align: left; }
+.step {
+  background: white;
+  border: 1px solid #d5dfd5;
+  box-shadow: 0 4px 12px #203b2510;
+}
+.step h3 { line-height: 1.3; }
+.faq-box {
+  border: 1px solid #d5dfd5;
+  background: #fff;
+}
+.faq-box summary { font-weight: 600; }
+.grow-panel { background: #087b50; }
+.footer { background: #14271e; }
+a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible {
+  outline: 3px solid #ffcf1f;
+  outline-offset: 3px;
+}
+@media (max-width: 767px) {
+  .hero { height: auto; padding-top: 115px; }
+  .hero p { margin: 16px auto 24px; }
+  .gallery { margin-top: 0; background: #faf9f5; }
+  .gallery-track img { width: 250px; height: 492px; }
+  .section { padding: 36px 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .button { transition: none; }
+}
+
+
+
+/* Continuous app gallery */
+.gallery {
+  overflow: hidden;
+  padding: 10px 0 40px;
+}
+.gallery-track {
+  display: flex;
+  width: max-content;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  gap: 0;
+  overflow: visible;
+}
+.gallery-group {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 48px;
+  padding-right: 48px;
+  animation: gallery-scroll 65s linear infinite;
+}
+.gallery-group img {
+  display: block;
+  flex: none;
+  width: 416px;
+  height: 819px;
+  object-fit: cover;
+  border-radius: 24px;
+}
+@keyframes gallery-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-100%); }
+}
+.gallery:focus-within .gallery-group {
+  animation-play-state: paused;
+}
+@media (max-width: 767px) {
+  .gallery-group { gap: 16px; padding-right: 16px; }
+  .gallery-group img { width: 292px; height: 575px; border-radius: 11px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gallery { overflow-x: auto; }
+  .gallery-group { animation: none; }
+  .gallery-group[aria-hidden="true"] { display: none; }
+}
+
+</style>
+</head>
+<body>
+<header class="site-header">
+ <nav class="nav">
+  <div class="nav-left">
+   <a class="logo" href="https://chowdeck.com"><img src="chowdeck-assets/logo.svg" alt="Chowdeck"></a>
+   <div class="country">
+    <button id="country-button" aria-expanded="false"><img src="chowdeck-assets/NigeriaFlag.svg" alt=""> NG ▾</button>
+    <div class="country-list" hidden>
+     <button><img src="chowdeck-assets/NigeriaFlag.svg" alt=""> Nigeria</button>
+     <button><img src="chowdeck-assets/GhanaFlag.svg" alt=""> Ghana</button>
+     <button><img src="chowdeck-assets/IvoryCoastFlag.svg" alt=""> Côte d’Ivoire</button>
+    </div>
+   </div>
+  </div>
+  <div class="nav-links" id="nav-links">
+   <a href="https://chowdeck.com/company">Company</a>
+   <a href="#faqs">FAQs</a>
+   <a href="https://chowdeck.com/contact">Contact</a>
+   <details class="more"><summary>Products ▾</summary>
+    <div class="more-list">
+     <a href="https://chowdeck.com">Customers</a>
+     <a href="#top">Vendors</a>
+     <a href="https://chowdeck.com/riders">Riders</a>
+     <a href="https://chowdeck.com/chowpass">Chowpass</a>
+     <a href="https://chowdeck.com/relay">Relay</a>
+     <a href="https://chowdeck.com/ads">Ads</a>
+    </div>
+   </details>
+  </div>
+  <button id="menu-button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+ </nav>
+</header>
+<main id="top">
+ <section class="hero">
+  <div class="hero-content">
+   <h1>Grow Your<br>Business</h1>
+   <p>Your food deserves to be discovered. Join over 3,000 businesses using Chowdeck to reach more customers and grow their sales.</p>
+   <div class="hero-actions">
+    <a class="button primary" href="https://app.chowdeck.com/register">Start Selling on Chowdeck</a>
+    <a class="button secondary" href="https://app.chowdeck.com/">Log in</a>
+   </div>
+  </div>
+  <div class="mobile-strip"></div>
+ </section>
+ <section class="gallery" aria-label="Vendor app features" tabindex="0">
+    <div class="gallery-track" id="gallery-track"></div>
+  </section>
+ <section class="download section">
+  <h2>Get the vendor app</h2>
+  <div class="store-buttons">
+   <a href="https://play.google.com/store/apps/details?id=com.chowdeck.vendor">▶ Download on Google Play</a>
+   <a href="https://apps.apple.com/ng/app/chowdeck-vendor-hub/id6448729189"> Download on App Store</a>
+  </div>
+ </section>
+ <section class="section steps-section">
+  <h2>Start selling in 4 simple steps</h2>
+  <div class="step-grid" id="step-grid"></div>
+ </section>
+ <section class="section stories">
+  <h2>Stories</h2>
+  <p>No stories at the moment, check again later!</p>
+ </section>
+ <section class="section" id="faqs">
+  <div class="faq-box">
+   <h2>FAQs.</h2>
+   <details><summary>How do I become a vendor?</summary><p>Download the vendor app, create an account and add your business details to get started.</p></details>
+   <details><summary>How do I upload my products?</summary><p>Open the vendor app to add your products and prices. You can update availability whenever you need to.</p></details>
+   <details><summary>How do I get support?</summary><p>Need a hand? Visit <a href="https://chowdeck.com/contact">Chowdeck’s contact page</a> to get in touch.</p></details>
+  </div>
+ </section>
+ <section class="section grow">
+  <div class="grow-panel">
+   <h2>Grow your<br>business now</h2>
+   <div class="store-buttons">
+    <a href="https://play.google.com/store/apps/details?id=com.chowdeck.vendor">▶ Download on Google Play</a>
+    <a href="https://apps.apple.com/ng/app/chowdeck-vendor-hub/id6448729189"> Download on App Store</a>
+   </div>
+   <img src="chowdeck-assets/storefront.svg" alt="">
+  </div>
+  <img class="grow-photo" src="chowdeck-assets/phone-in-hand.webp" alt="Vendor using the Chowdeck app">
+ </section>
+</main>
+<footer class="footer">
+ <div class="footer-inner">
+  <div class="footer-top">
+   <a href="https://chowdeck.com"><img src="chowdeck-assets/logo.svg" alt="Chowdeck"></a>
+   <form class="newsletter" id="newsletter">
+    <label for="email">Cool stuff only</label>
+    <p>Subscribe to our newsletter</p>
+    <div><input type="email" id="email" placeholder="yourname@email.com" required><button>Subscribe</button></div>
+    <small id="form-message" role="status"></small>
+   </form>
+  </div>
+  <div class="footer-columns" id="footer-columns"></div>
+  <p class="copyright">© 2022–2026 Chowdeck Logistics Ltd. All rights reserved.</p>
+ </div>
+</footer>
+<script>
+const images = [
+  "your-business-your-way", "track-your-earnings", "manage-your-products",
+  "smoother-and-faster", "manage-orders", "support", "customer-reviews"
+];
+const track = document.querySelector("#gallery-track");
+for (let repeat = 0; repeat < 3; repeat++) {
+  const group = document.createElement("div");
+  group.className = "gallery-group";
+  if (repeat > 0) group.setAttribute("aria-hidden", "true");
+  images.forEach(name => {
+    const image = document.createElement("img");
+    image.src = `chowdeck-assets/cards-${name}.webp`;
+    image.alt = repeat === 0 ? name.replaceAll("-", " ") : "";
+    group.appendChild(image);
+  });
+  track.appendChild(group);
+}
+
+const steps = [
+ ["Download the app","download-app"],
+ ["Set up your business easily","set-up-profile"],
+ ["Upload your products or events","upload-menu"],
+ ["Share and promote your business","promote"],
+ ["Start growing your business",""]
+];
+document.querySelector("#step-grid").innerHTML = steps.slice(0,4).map(([title,img],i)=>
+ `<article class="step"><img src="chowdeck-assets/steps-${img}.webp" alt=""><span>0${i+1} / 04</span><h3>${title}</h3></article>`
+).join("");
+
+const columns = [
+ ["Company",[
+  ["Customers","/"],["Vendors","/vendors"],["Riders","/riders"],["Ads","/ads"],
+  ["Chowstore","/store/chowstore"],["Storefront","/store"],["Documentation","/docs"],
+  ["About","/company"],["Careers","https://chowdeck.bamboohr.com/careers"],
+  ["FAQs","#faqs"],["Blog","/blog"],["Contact","/contact"],["Terms of Use","/terms"],["Privacy Policy","/privacy"]
+ ]],
+ ["Cuisines near you",[
+  ["Pasta near me","/store/cuisines/pasta-near-me"],["Rice near me","/store/cuisines/rice-near-me"],
+  ["Fast food near me","/store/cuisines/fast-food-near-me"],["Asian food in Lagos","/store/cuisines/asian-food-in-lagos"],
+  ["African food in Lagos","/store/cuisines/african-food-in-lagos"],["Breakfast menu in Lagos","/store/cuisines/breakfast-menu-in-lagos"],
+  ["Fitfam stores in Lagos","/store/cuisines/fitfam-stores-in-lagos"],["American food in Lagos","/store/cuisines/american-food-in-lagos"],
+  ["Pastries in Lagos","/store/cuisines/pastries-in-lagos"],["Salad in Lagos","/store/cuisines/salad-in-lagos"],
+  ["Fruits in Lagos","/store/cuisines/fruits-in-lagos"]
+ ]],
+ ["Popular",["Food delivery","Surulere","Ogudu","Yaba","Ikeja","Lekki","King Glab","Korede Spaghetti","Iyan Aladuke","Food Fusion","Belefull"].map(n=>[n,"/store"])]
+];
+document.querySelector("#footer-columns").innerHTML = columns.map(([heading,links])=>
+ `<div><h3>${heading}</h3>${links.map(([label,url])=>
+  `<a href="${url.startsWith("/") ? "https://chowdeck.com"+url : url}">${label}</a>`
+ ).join("")}</div>`
+).join("");
+
+const menuButton = document.querySelector("#menu-button");
+const navLinks = document.querySelector("#nav-links");
+menuButton.addEventListener("click",()=>{
+ const open = navLinks.classList.toggle("open");
+ menuButton.setAttribute("aria-expanded",String(open));
+});
+navLinks.addEventListener("click",e=>{
+ if(e.target.closest("a")){
+  navLinks.classList.remove("open");
+  menuButton.setAttribute("aria-expanded","false");
+ }
+});
+const countryButton = document.querySelector("#country-button");
+const countryList = document.querySelector(".country-list");
+countryButton.addEventListener("click",()=>{
+ countryList.hidden = !countryList.hidden;
+ countryButton.setAttribute("aria-expanded",String(!countryList.hidden));
+});
+countryList.addEventListener("click",e=>{
+ const button = e.target.closest("button");
+ if(!button) return;
+ const countries = {"Nigeria":["NG","Nigeria"],"Ghana":["GH","Ghana"],"Côte d’Ivoire":["CI","IvoryCoast"]};
+ const selected = countries[button.textContent.trim()];
+ if(!selected) return;
+ countryButton.innerHTML = `<img src="chowdeck-assets/${selected[1]}Flag.svg" alt=""> ${selected[0]} ▾`;
+ countryList.hidden = true;
+ countryButton.setAttribute("aria-expanded","false");
+});
+document.addEventListener("click",e=>{
+ if(!e.target.closest(".country")){
+  countryList.hidden = true;
+  countryButton.setAttribute("aria-expanded","false");
+ }
+});
+window.addEventListener("scroll",()=>{
+ document.querySelector(".site-header").classList.toggle("scrolled",window.scrollY > 60);
+},{passive:true});
+document.querySelector("#newsletter").addEventListener("submit",e=>{
+ e.preventDefault();
+ document.querySelector("#form-message").textContent = "Newsletter signup is unavailable in this local preview.";
+});
+
+</script>
+</body>
+</html>
