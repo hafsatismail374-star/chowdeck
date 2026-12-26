@@ -677,6 +677,85 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   .gallery-group[aria-hidden="true"] { display: none; }
 }
 
+.stories { text-align: left; }
+.stories-intro { margin: 8px 0 24px; color: #52665c; }
+.story-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 3vw, 40px);
+}
+.story-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 3px solid #111;
+  border-radius: 12px;
+  background: #fafafa;
+  text-align: center;
+}
+.story-cover {
+  overflow: hidden;
+  border-bottom: 3px solid #111;
+  background: #00533e;
+}
+.story-cover svg {
+  display: block;
+  width: 100%;
+  aspect-ratio: 400 / 204;
+}
+.story-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 16px 16px 14px;
+}
+.story-label {
+  color: #52665c;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.story-content h3 {
+  margin: 8px 0 0;
+  color: #111;
+  font-size: 15px;
+  line-height: 1.4;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.story-content > p {
+  margin: 18px 0;
+  color: #182b22;
+  font-size: clamp(16px, 1.45vw, 20px);
+  line-height: 1.35;
+}
+.story-content details {
+  margin-top: auto;
+}
+.story-content summary {
+  display: block;
+  padding: 13px 12px;
+  border-radius: 8px;
+  background: #e9eeec;
+  color: #005b45;
+  font-weight: 600;
+  list-style: none;
+}
+.story-content summary::-webkit-details-marker { display: none; }
+.story-content summary:hover { background: #d9e7e0; }
+.story-content .less { display: none; }
+.story-content details[open] .more-text { display: none; }
+.story-content details[open] .less { display: inline; }
+.story-content details p {
+  margin: 14px 0 0;
+  color: #52665c;
+  line-height: 1.55;
+  text-align: left;
+}
+@media (max-width: 767px) {
+  .story-grid { grid-template-columns: 1fr; }
+}
 </style>
 </head>
 <body>
@@ -737,9 +816,114 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   <h2>Start selling in 4</h2>
   <div class="step-grid" id="step-grid"></div>
  </section>
- <section class="section stories">
-  <h2>Stories</h2>
-  <p>No stories at the moment, check again later!</p>
+ <section class="section stories" id="stories" aria-labelledby="stories-title">
+  <h2 id="stories-title">Stories</h2>
+  <p class="stories-intro">Illustrative stories from the vendor world.</p>
+  <div class="story-grid">
+   <article class="story-card">
+    <div class="story-cover" aria-hidden="true">
+     <svg viewBox="0 0 400 204" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+       <pattern id="menu-pattern" width="34" height="34" patternUnits="userSpaceOnUse">
+        <path d="M0 17L17 0 34 17 17 34Z" fill="#087b5b"/>
+       </pattern>
+      </defs>
+      <path fill="#00533e" d="M0 0h400v204H0z"/>
+      <path fill="url(#menu-pattern)" d="M0 0h400v204H0z"/>
+      <path d="M0 0h100L0 58z" fill="#ff8bb4"/>
+      <path d="M400 0h-83l83 48z" fill="#7bd9fb"/>
+      <g fill="#ffca1a" stroke="#ff8b00" stroke-width="5">
+       <circle cx="21" cy="193" r="32"/><circle cx="384" cy="178" r="37"/>
+      </g>
+      <g fill="none" stroke="#fff084" stroke-width="4" stroke-linecap="round">
+       <path d="M22 92q15-22 26-5t25-3M326 82q12-15 23-2t23 1"/>
+      </g>
+      <g text-anchor="middle" font-family="Arial, sans-serif" font-weight="900">
+       <text x="200" y="88" font-size="48" fill="#ffca1a" stroke="#f57a00" stroke-width="1">YOUR MENU</text>
+       <text x="200" y="140" font-size="43" fill="#fff">YOUR WAY</text>
+      </g>
+     </svg>
+    </div>
+    <div class="story-content">
+     <h3>From home kitchen to a wider menu</h3>
+     <p>A small food business plans its menu around the dishes customers love.</p>
+     <details>
+      <summary><span class="more-text">Read More</span><span class="less">Read Less</span></summary>
+      <p>Imagine a home cook who starts with a few reliable lunch dishes. As more customers discover the menu, the cook adds weekend specials and keeps availability up to date.</p>
+     </details>
+    </div>
+   </article>
+   <article class="story-card">
+    <div class="story-cover" aria-hidden="true">
+     <svg viewBox="0 0 400 204" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+       <pattern id="rush-pattern" width="40" height="40" patternUnits="userSpaceOnUse" patternTransform="rotate(12)">
+        <path fill="#202320" d="M0 0h20v20H0zM20 20h20v20H20z"/>
+       </pattern>
+      </defs>
+      <path fill="#101210" d="M0 0h400v204H0z"/>
+      <path fill="url(#rush-pattern)" d="M0 0h400v204H0z"/>
+      <g transform="rotate(-15 28 41)">
+       <rect x="-17" y="24" width="91" height="31" rx="5" fill="#00bd81" stroke="#ffe137" stroke-width="3"/>
+       <text x="28" y="45" text-anchor="middle" font-family="Arial" font-weight="900" font-size="14" fill="#fff">ORDERS</text>
+      </g>
+      <g transform="rotate(14 370 52)">
+       <rect x="330" y="29" width="86" height="31" rx="5" fill="#ff5a19" stroke="#ffe137" stroke-width="3"/>
+       <text x="373" y="50" text-anchor="middle" font-family="Arial" font-weight="900" font-size="14" fill="#fff">LUNCH</text>
+      </g>
+      <circle cx="200" cy="184" r="34" fill="#444c46" stroke="#9ba19b" stroke-width="5"/>
+      <path d="M200 161v20l13 8" fill="none" stroke="#ffcb19" stroke-width="5" stroke-linecap="round"/>
+      <g text-anchor="middle" font-family="Arial, sans-serif" font-weight="900">
+       <text x="200" y="76" font-size="43" fill="#fff">LUNCH</text>
+       <text x="200" y="130" font-size="55" fill="#f9e95a">RUSH</text>
+       <text x="200" y="150" font-size="11" letter-spacing="2" fill="#fff">THE VENDOR EDIT</text>
+      </g>
+     </svg>
+    </div>
+    <div class="story-content">
+     <h3>Keeping up with the lunch rush</h3>
+     <p>A busy kitchen finds a calmer rhythm for incoming orders.</p>
+     <details>
+      <summary><span class="more-text">Read More</span><span class="less">Read Less</span></summary>
+      <p>In this example, the kitchen checks incoming orders together, prepares ingredients before lunch and updates unavailable items early. The team can focus on getting each meal ready.</p>
+     </details>
+    </div>
+   </article>
+   <article class="story-card">
+    <div class="story-cover" aria-hidden="true">
+     <svg viewBox="0 0 400 204" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+       <pattern id="voices-pattern" width="28" height="28" patternUnits="userSpaceOnUse">
+        <circle cx="4" cy="4" r="2" fill="#e75830"/>
+       </pattern>
+      </defs>
+      <path fill="#ff9b42" d="M0 0h400v204H0z"/>
+      <path fill="url(#voices-pattern)" d="M0 0h400v204H0z"/>
+      <path d="M0 29l39-18 24 28-18 27L0 72z" fill="#ffe45c" stroke="#17251c" stroke-width="4"/>
+      <path d="M350 141l50-21v68l-38 12-29-30z" fill="#ff5d83" stroke="#17251c" stroke-width="4"/>
+      <g fill="#fff4cc" stroke="#17251c" stroke-width="3">
+       <path d="M17 123h49q12 0 12 12v18q0 12-12 12H45l-14 12 2-12H17q-12 0-12-12v-18q0-12 12-12z"/>
+       <path d="M345 54h36q11 0 11 11v16q0 11-11 11h-15l-12 11 1-11h-10q-11 0-11-11V65q0-11 11-11z"/>
+      </g>
+      <g fill="#17251c"><circle cx="27" cy="145" r="3"/><circle cx="42" cy="145" r="3"/><circle cx="57" cy="145" r="3"/></g>
+      <path d="M355 73l7-7 5 6 7-9" fill="none" stroke="#17251c" stroke-width="3" stroke-linecap="round"/>
+      <g text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" fill="#17251c">
+       <text x="200" y="88" font-size="35">CUSTOMER</text>
+       <text x="200" y="137" font-size="49">VOICES</text>
+       <text x="200" y="164" font-size="12" letter-spacing="2">FEEDBACK MATTERS</text>
+      </g>
+     </svg>
+    </div>
+    <div class="story-content">
+     <h3>Learning from customer feedback</h3>
+     <p>A bakery uses feedback to make its next menu update more thoughtful.</p>
+     <details>
+      <summary><span class="more-text">Read More</span><span class="less">Read Less</span></summary>
+      <p>A fictional bakery notices that customers appreciate clear portion sizes. It updates product descriptions and uses the feedback to decide which pastries to offer next.</p>
+     </details>
+    </div>
+   </article>
+  </div>
  </section>
  <section class="section" id="faqs">
   <div class="faq-box">
